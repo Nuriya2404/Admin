@@ -36,7 +36,20 @@ export const RegisterFn = (setLoading:Dispatch<SetStateAction<boolean>>,evt:Subm
             },1500)
         }).catch(() => toast.error("Xatolik bor!")).finally(() => setLoading(false))
 }
-
+export const CrudFn = (URL:string, data:any, navigate:NavigateFunction, setLoading:Dispatch<SetStateAction<boolean>>,id:string | undefined) => {
+  if(id){
+    instance.put(`${URL}/${id}`, data).then(() => {
+      toast.success("Muvaffaqiyatli ozgartirdingiz")
+      setTimeout(() => navigate(-1), 1000)
+    }).catch(() => toast.error("Xatolik bor!")).finally(() => setLoading(false))
+  }
+  else{
+    instance.post(URL, data).then(() => {
+      toast.success("Muvaffaqiyatli qoshildi")
+      setTimeout(() => navigate(-1), 1000)
+    }).catch(() => toast.error("Xatolik bor!")).finally(() => setLoading(false))
+  }
+}
 
 
 
