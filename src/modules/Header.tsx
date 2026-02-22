@@ -1,10 +1,12 @@
-import toast, { Toaster } from "react-hot-toast"
+import toast from "react-hot-toast"
 import { Button, Modal, PATH } from "../components"
 import { LoadingWhite } from "../assets/images"
 import { useContext, useState } from "react"
 import { Context } from "../context/Context"
 import { useLocation, useNavigate } from "react-router-dom"
 import { ThumbsUp } from "lucide-react"
+import { useSelector } from "react-redux"
+import type { ProductsType } from "../@types"
 
 
 const Header = () => {
@@ -13,6 +15,7 @@ const Header = () => {
     const location = useLocation()
     const navigate = useNavigate()
     const [logOutModal, setLogOutModal] = useState<boolean>(false)
+    const likeList = useSelector((state:{likeList:ProductsType[]}) => state.likeList)
 
     function logOut(){
         setLoading(true)
@@ -29,7 +32,6 @@ const Header = () => {
 
     return (
         <header className="bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 border-b border-slate-200 bg-white/80">
-            <Toaster position="top-center" reverseOrder={false}/>
             <div className="mx-auto flex items-center justify-between px-5 py-4">
                 <div className="flex items-center justify-between gap-3">
                     <Button onClick={() => navigate(-1)} extraClass="w-[40px]! flex! items-center! justify-center! rounded-[10px]! h-[40px]!" type="button">
@@ -46,7 +48,7 @@ const Header = () => {
                 <div className="flex gap-5 items-center">
                     <Button extraClass="w-[45px]! relative h-[45px]! p-0! flex items-center justify-center" type="button">
                         <ThumbsUp size={25}/>
-                        <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-500 text-white text-[12px] flex items-center justify-center">1</span>
+                        <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-500 text-white text-[12px] flex items-center justify-center">{likeList.length}</span>
                     </Button>
                 <Button onClick={() => setLogOutModal(true)} extraClass="w-[100px]!" type="button">Log out</Button>
                 </div>

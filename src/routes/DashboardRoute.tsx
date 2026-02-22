@@ -1,6 +1,6 @@
 import { Route, Routes } from "react-router-dom"
 import { PATH } from "../components"
-import { Category, Home, NotFound, ProductCrud, ProductMore, Products } from "../pages"
+import { Category, Home, LikeProducts, NotFound, ProductCrud, ProductMore, Products } from "../pages"
 import { Header, SiteBar } from "../modules"
 
 const DashboardRoute = () => {
@@ -11,7 +11,8 @@ const DashboardRoute = () => {
         {id:4, path:PATH.notFound, element:<NotFound/>},
         {id:5, path:PATH.productsCreate, element:<ProductCrud/>},
         {id:6, path:PATH.productsMore, element:<ProductMore/>},
-        {id:7, path:PATH.productsUpdate, element:<ProductCrud/>}
+        {id:7, path:PATH.productsUpdate, element:<ProductCrud/>},
+        {id:8, path:PATH.likeList, element:<LikeProducts/>}
     ]
     return (
         <div className="flex">

@@ -1,6 +1,5 @@
 import { useContext, useState, type SubmitEvent } from "react"
 import { Context } from "../../context/Context"
-import { Toaster } from "react-hot-toast"
 import { AuthFormItem, Button, ChangeAuthPage } from "../../components"
 import { LoadingWhite, SiteLogo } from "../../assets/images"
 import { LoginFn } from "../../services"
@@ -13,7 +12,6 @@ const Login = () => {
   const handleLoginSubmit = (evt:SubmitEvent<HTMLFormElement>) => LoginFn(setLoading,evt,setToken)
     return (
         <div className="min-h-screen bg-linear-to-br from-slate-950 via-slate-900 to-indigo-950 text-slate-100">
-          <Toaster position="top-center" reverseOrder={false}/>
           <div className="mx-auto flex min-h-screen max-w-6xl items-center justify-center px-4">
             <div className="w-full max-w-md">
               <div className="mb-6 text-center">

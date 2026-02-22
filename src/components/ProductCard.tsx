@@ -2,9 +2,12 @@ import type { FC } from "react"
 import type { ProductsType } from "../@types"
 import { useNavigate } from "react-router-dom"
 import { EllipsisVertical, ThumbsUp } from "lucide-react"
+import { collectLikeProducts } from "../store/LikeSlice"
+import { useDispatch } from "react-redux"
 
 
 const ProductCard:FC<{item: ProductsType}> = ({ item }) => {
+  const dispatch = useDispatch()
   const navigate = useNavigate()
   const erroImg = "https://cdni.iconscout.com/illustration/premium/thumb/sorry-item-not-found-illustration-svg-download-png-2809510.png"
     return (
@@ -15,7 +18,7 @@ const ProductCard:FC<{item: ProductsType}> = ({ item }) => {
                 <div className="absolute inset-0 bg-linear-to-t from-black/70 to-transparent"/>
                 <span className="absolute top-3 left-3 text-xs px-3 py-1 rounded-full bg-indigo-500/30 text-indigo-300 border border-indigo-400/20">{item.category.name}</span>
                 <span onClick={() => navigate(`${item.id}`)} className="absolute cursor-pointer top-3 right-3 text-xs p-1 rounded-full hover:bg-indigo-600 duration-300 bg-indigo-500/30 hover:text-white text-indigo-300 border border-indigo-400/20"><EllipsisVertical size={15}/></span>
-                <span className="absolute top-10 right-3 text-xs p-1 bg-indigo-500/30 text-indigo-300 rounded-full border border-indigo-400/20"><ThumbsUp size={15}/></span>
+                <span onClick={() => dispatch(collectLikeProducts(item))} className="absolute top-10 right-3 text-xs p-1  bg-indigo-500/30 text-indigo-300 hover:bg-red-600 duration-300 rounded-full border border-indigo-400/20"><ThumbsUp size={15}/></span>
              </div>
              <div className="p-4 flex-col justify-between">
                  <h3 className="text-white font-semibold text-base line-clamp-1">{item.title}</h3>
